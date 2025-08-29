@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventorysys-deployment
+  labels:
+    app: inventorysys
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventorysys
+  template:
+    metadata:
+      labels:
+        app: inventorysys
+    spec:
+      containers:
+        - name: springboot-inventorysys-container
+          image: inventorysys:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysql-service:3306/inventorydb?useSSL=false&allowPublicKeyRetrieval=true"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "inventoryapp"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "inventoryapp123"
